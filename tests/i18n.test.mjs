@@ -14,7 +14,7 @@ test('translations interpolate counts and preserve unknown input',()=>{
 });
 test('localized dates resolve to the same Korean-based ISO weeks',()=>{
  const today=civilDate(2026,11,13);
- for(const [a,b] of [['2027 week 1','2027년 1주차'],['2027年第1週','2027년 1주차'],['Week 52','52주차'],['December 23','12월 23일'],['12月23日','12월 23일'],['next year Chuseok','내년 추석'],['来年の秋夕','내년 추석'],['Christmas','크리스마스'],['クリスマス','크리스마스'],['next week','다음주']]){
+ for(const [a,b] of [['2027 week 1','2027년 1주차'],['2027年第1週','2027년 1주차'],['Week 52','52주차'],['October week 5','10월 5주차'],['2028 Nov week 5','2028년 11월 5주차'],['10月第5週','10월 5주차'],['2028年11月5週','2028년 11월 5주차'],['December 23','12월 23일'],['12月23日','12월 23일'],['next year Chuseok','내년 추석'],['来年の秋夕','내년 추석'],['Christmas','크리스마스'],['クリスマス','크리스마스'],['next week','다음주']]){
   assert.deepEqual(searchWeek(normalizeWeekQuery(a),today),searchWeek(b,today),a);
  }
 });

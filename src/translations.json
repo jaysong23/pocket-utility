@@ -4030,5 +4030,37 @@
   "WebP·AVIF 이미지를 JPG·PNG로 변환하거나 이미지를 AVIF로 저장하세요.": [
     "Convert WebP and AVIF images to JPG or PNG, or save images as AVIF locally.",
     "WebP・AVIF画像をJPG・PNGに変換、または画像をAVIFとして端末内で保存します。"
+  ],
+  "52주차, 10월 5주차, 12월 23일, 크리스마스, 내년 추석": [
+    "Week 52, October week 5, December 23, Christmas, next year Chuseok",
+    "第52週、10月第5週、12月23日、クリスマス、来年の秋夕"
+  ],
+  "10월 5주차": [
+    "October week 5",
+    "10月第5週"
+  ],
+  "{0}년 {1}월 {2}주차": [
+    "{0}-{1} · Week {2}",
+    "{0}年{1}月 第{2}週"
+  ],
+  "KS X ISO 8601 · 목요일 기준": [
+    "KS X ISO 8601 · Thursday rule",
+    "KS X ISO 8601・木曜基準"
+  ],
+  "1~12월 사이의 올바른 월을 입력해 주세요.": [
+    "Enter a valid month between 1 and 12.",
+    "1〜12月の正しい月を入力してください。"
+  ],
+  "{0}년 {1}월은 목요일(KS X ISO 8601) 기준으로 4주차까지 있습니다. 다음 주간은 {2}년 {3}월 1주차({4}주차)입니다.": [
+    "{0}-{1} has 4 weeks under the ISO 8601 Thursday rule. The following week is {2}-{3} Week 1 (ISO Week {4}).",
+    "{0}年{1}月は木曜基準（ISO 8601）で第4週までです。次の週は{2}年{3}月 第1週（第{4}週）です。"
+  ],
+  "{0}년 {1}월은 1~{2}주차까지 있습니다.": [
+    "{0}-{1} has weeks 1–{2}.",
+    "{0}年{1}月は第1〜{2}週までです。"
+  ],
+  "오늘·내일·다음 주, 올해·내년·작년, 52주차, 10월 5주차, 27년 1주차, 2027년 1주차, 12월 23일, 26-07-30, 2027-12-23, 크리스마스·어린이날·설날·추석·부처님오신날 등을 지원합니다. 월별 주차(M월 N주차)는 KS X ISO 8601 목요일 기준으로 계산하며, 연도 생략 시 한국 시간 기준 올해로 계산합니다.": [
+    "Try today, tomorrow, next week, 2027 week 1, October week 5, December 23, 26-07-30, Christmas or next year Chuseok. Month-weeks follow the ISO 8601 Thursday rule; omitting the year uses the current year in Korea.",
+    "今日・明日・来週、2027年第1週、10月第5週、12月23日、26-07-30、クリスマス、来年の秋夕などに対応。月別の週番号はISO 8601木曜基準で、年省略時は韓国時間の今年として計算します。"
   ]
 }
