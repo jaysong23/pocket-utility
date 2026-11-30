@@ -199,3 +199,22 @@ html[data-theme=dark] .site-footer{background:#252331}html[data-theme=dark] .foo
 [data-theme=dark] .dpi-compare h2{color:#e2dbea}
 @media(max-width:720px){.dpi-presets{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.dpi-row{flex-direction:column;align-items:flex-start;gap:6px;padding:12px}.dpi-val{text-align:left}.px-rounded{font-size:14px;margin-left:6px}}
+
+/* Rich guide reference tables, multiple FAQs, and non-redirecting language suggestion banner */
+.tool-guide p{color:var(--muted);max-width:860px}
+.tool-guide details+details{margin-top:10px}
+.tool-guide details p{margin:10px 0 0}
+.guide-table-wrap{overflow:auto;margin:12px 0 20px;border:1px solid var(--border);border-radius:10px;background:#fff}
+.guide-table{width:100%;border-collapse:collapse;font-size:12px;text-align:left}
+.guide-table th,.guide-table td{padding:11px 14px;border-bottom:1px solid #e6e0ee;vertical-align:top}
+.guide-table tr:last-child td{border-bottom:0}
+.guide-table th{background:#f5f2fa;font-weight:700;color:#4f4362;white-space:nowrap}
+[data-theme=dark] .guide-table-wrap{background:#22212e;border-color:#54465f}
+[data-theme=dark] .guide-table th{background:#2f293d;color:#dcd0ec}
+[data-theme=dark] .guide-table th,[data-theme=dark] .guide-table td{border-color:#453c52}
+.lang-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0 0;padding:10px 16px;border:1px solid #d5cce4;border-radius:10px;background:#f2eef9;font-size:12px;color:#4f4362}
+.lang-banner>div{display:flex;align-items:center;gap:10px}
+.lang-banner a{padding:6px 12px;border-radius:7px;background:#7561cd;color:#fff;font-weight:600}
+.lang-banner button{border:1px solid #c6b8d8;background:transparent;color:inherit;border-radius:7px;padding:5px 10px;font-size:11px}
+[data-theme=dark] .lang-banner{background:#2f283e;border-color:#5a4d6e;color:#dcd0ec}
+[data-theme=dark] .lang-banner button{border-color:#6c5c82}

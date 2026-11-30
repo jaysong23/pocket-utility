@@ -4002,5 +4002,33 @@
   "DPI(Dots Per Inch)는 1인치(25.4mm) 안에 들어가는 픽셀(점)의 밀도입니다. 웹 표준인 96 DPI보다 인쇄 표준인 300 DPI가 1인치당 픽셀을 더 촘촘하게 담기 때문에 같은 100mm라도 필요한 픽셀 수가 더 커집니다.": [
     "DPI (dots per inch) measures pixel density per inch (25.4 mm). Because standard 300 DPI print packs more pixels per inch than 96 DPI web display, the same 100 mm requires more pixels.",
     "DPI（Dots Per Inch）は1インチ（25.4mm）あたりの画素密度です。Web標準の96 DPIより印刷標準の300 DPIのほうが密度が高いため、同じ100mmでも必要なピクセル数が増えます。"
+  ],
+  "자주 묻는 질문": [
+    "Frequently asked questions",
+    "よくある質問"
+  ],
+  "탭을 닫거나 기기가 절전되면 알림이 울리나요?": [
+    "Will alerts fire if I close the tab or my device sleeps?",
+    "タブを閉じたりスリープ状態になったりしても通知は届きますか？"
+  ],
+  "브라우저 안에서 동작하므로 현재 탭이 열려 있어야 종료 알림이 울립니다. 탭 종료·기기 수면·OS 방해금지 모드 중에는 알림이 제한될 수 있습니다.": [
+    "Because the timer runs inside your browser, the tab must stay open for completion alerts. Closed tabs, device sleep or OS Do Not Disturb mode can prevent alerts.",
+    "ブラウザー内で動作するため、終了通知を受け取るにはタブを開いたままにする必要があります。タブ終了・スリープ・OSのおやすみモード中は通知が制限されます。"
+  ],
+  "집중·휴식 시간은 원하는 길이로 바꿀 수 있나요?": [
+    "Can I customize the focus and break durations?",
+    "集中時間や休憩時間は自由に変更できますか？"
+  ],
+  "네. 기본 25분 집중·5분 짧은 휴식·15분 긴 휴식 외에도 작업 성격에 맞게 분 단위로 자유롭게 조절해 사용할 수 있습니다.": [
+    "Yes. Beyond the default 25-minute focus, 5-minute short break and 15-minute long break, you can freely adjust each interval in minutes.",
+    "はい。基本の25分集中・5分短休憩・15分長休憩のほか、作業に合わせて分単位で自由に調整できます。"
+  ],
+  "아이폰 HEIC·HEIF 사진을 서버 업로드 없이 JPG·PNG·WebP·AVIF로 변환하세요.": [
+    "Convert iPhone HEIC and HEIF photos to JPG, PNG, WebP or AVIF without uploading to a server.",
+    "iPhoneのHEIC・HEIF写真をサーバーへ送信せずJPG・PNG・WebP・AVIFに変換します。"
+  ],
+  "WebP·AVIF 이미지를 JPG·PNG로 변환하거나 이미지를 AVIF로 저장하세요.": [
+    "Convert WebP and AVIF images to JPG or PNG, or save images as AVIF locally.",
+    "WebP・AVIF画像をJPG・PNGに変換、または画像をAVIFとして端末内で保存します。"
   ]
 }

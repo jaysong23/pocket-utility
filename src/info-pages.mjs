@@ -2,21 +2,41 @@ import {escapeHTML as esc} from './guides.mjs';
 export const CONTACT_EMAIL='jihoon.song@hotmail.com';
 export const infoPages={
  about:{
-  ko:{title:'사이트 소개',description:'MY POCKET UTILITY의 도구와 운영 방향을 소개합니다.',sections:[
-   ['필요한 순간, 바로 쓰는 도구','MY POCKET UTILITY는 이미지 변환, 날짜·시간, 텍스트·경로, 계산 도구를 한곳에서 제공하는 온라인 유틸리티입니다. 복잡한 설치나 회원가입 없이 필요한 작업을 간편하게 끝내는 것을 목표로 합니다.'],
-   ['파일은 가능한 한 내 기기에서','이미지·PDF·마크다운 변환과 텍스트 편집은 브라우저에서 처리합니다. 변환할 로컬 파일을 운영 서버에 업로드하지 않습니다. URL 조회, 환율과 서버 시각 확인 등 인터넷 연결이 필요한 기능은 외부 서비스에 요청합니다.'],
-   ['세 가지 언어, 다양한 화면','한국어·영어·일본어를 지원하며, PC와 모바일에서 사용할 수 있도록 개선하고 있습니다. 브라우저와 기기에 따라 지원되는 파일 형식, 알림, PIP 기능에 차이가 있을 수 있습니다.'],
-   ['조금씩 더 편리하게','사용 중 발견한 오류나 필요한 기능을 문의 페이지로 알려주세요. 계산 결과와 참고 시각은 중요한 업무에 사용하기 전에 원본 자료와 함께 확인해 주세요.']]},
-  en:{title:'About',description:'Discover the tools and approach behind MY POCKET UTILITY.',sections:[
-   ['Tools for the moment you need them','MY POCKET UTILITY brings image conversion, dates and time, text and paths, and calculators together. Our aim is to help you finish small tasks without installing software or creating an account.'],
-   ['Local files stay on your device','Image, PDF and Markdown conversion and text editing run in your browser. Local files selected for conversion are not uploaded to our server. URL lookups, exchange rates and server time require requests to external services.'],
-   ['Three languages, different screens','We support Korean, English and Japanese and continue improving the experience on desktop and mobile. Format support, notifications and picture-in-picture vary by browser and device.'],
-   ['Improving one detail at a time','Use the contact page to report a problem or suggest a tool. Check calculations and reference times against original sources before using them for important decisions.']]},
-  ja:{title:'サイトについて',description:'MY POCKET UTILITYのツールと運営方針をご紹介します。',sections:[
-   ['必要なときに、すぐ使えるツール','MY POCKET UTILITYは画像変換、日付・時間、テキスト・パス、計算ツールをまとめたオンラインサービスです。インストールや会員登録なしで、小さな作業を手軽に終えられることを目指しています。'],
-   ['ローカルファイルは端末内で処理','画像・PDF・Markdownの変換とテキスト編集はブラウザー内で行います。変換するローカルファイルを運営サーバーにアップロードしません。URL照会、為替レート、サーバー時刻の確認は外部サービスへの通信を伴います。'],
-   ['3つの言語とさまざまな画面','韓国語・英語・日本語に対応し、PCとモバイルの使いやすさを改善しています。形式の対応、通知、PIPはブラウザーや端末によって異なります。'],
-   ['少しずつ使いやすく','不具合や機能のご希望はお問い合わせページからお知らせください。重要な用途では計算結果や参考時刻を元の資料と照合してください。']]}
+  ko:{title:'사이트 소개',description:'MY POCKET UTILITY의 도구 구성, 브라우저 내 처리 원칙과 운영 방향을 소개합니다.',sections:[
+   ['필요한 순간, 바로 쓰는 온라인 도구 모음','MY POCKET UTILITY는 이미지 변환, 날짜·시간 계산, 텍스트·경로 정리, 단위·픽셀·환율 계산까지 일상과 실무에서 자주 부딪히는 작업을 한곳에 모은 웹 유틸리티입니다. 별도의 프로그램 설치나 회원가입 절차 없이 브라우저에서 바로 열고 결과를 복사하거나 저장할 수 있도록 설계했습니다.'],
+   ['네 가지 분야, 18개 실무 도구','이미지 분야에서는 WebP·AVIF·HEIC 변환과 PDF→JPG 추출을 제공하고, 날짜·시간 분야에서는 한국어 날짜·음력 기념일을 지원하는 ISO 위크넘버 계산기와 서버 시각·타이머·뽀모도로를 운영합니다. 텍스트·경로 분야에는 Windows·Mac 공유 경로 변환, 마크다운 변환, 메타태그 검사, 단축 URL 풀기, 글자수·바이트 계산기, 더미 텍스트 생성기, 특수문자·인스타 폰트가 있으며, 계산·변환 분야에서는 환율·단위·DPI 기준 픽셀·mm 변환기를 제공합니다.'],
+   ['로컬 파일은 사용자 기기 안에서 처리','이미지(WebP·AVIF·HEIC), PDF, 마크다운, 텍스트 변환과 각종 수치 계산은 브라우저 메모리와 Web Worker·WASM으로 직접 처리합니다. 사용자가 선택한 원본 파일을 변환 서버에 업로드하거나 저장하지 않습니다. 반면 환율 조회, 서버 시각 동기화, 단축 URL 이동 경로 및 메타태그 조회처럼 외부 서버 응답이 필요한 기능만 최소한의 요청을 수행합니다.'],
+   ['정확성 기준과 지속적인 개선','공휴일과 음력 자료는 한국천문연구원 월력요항을 기준으로 반영하고, 단위와 픽셀 환산은 국제 표준(SI, ISO 8601, 1 inch = 25.4 mm)을 따릅니다. 다만 환율·서버 시각·인쇄 DPI·문자 바이트 환산은 서비스와 업체마다 세부 기준이 다를 수 있으므로 중요한 결제·제출·인쇄 작업 전에는 원본 공식 자료를 함께 확인해 주세요. 오류 제보나 필요한 기능 제안은 문의 페이지로 보내주시면 검토 후 꾸준히 반영하고 있습니다.']]},
+  en:{title:'About',description:'Learn about the tools, browser-first processing model, and operating principles behind MY POCKET UTILITY.',sections:[
+   ['Practical web utilities ready when you need them','MY POCKET UTILITY brings everyday image converters, date and time utilities, text and path helpers, and unit, pixel and currency calculators together in one clean workspace. Every tool is built to open immediately in your browser without software installation or account registration.'],
+   ['Eighteen focused tools across four categories','Our Images section covers WebP, AVIF and HEIC conversion alongside PDF-to-JPG export. Date & time includes an ISO 8601 week number calculator with Korean holiday support, server-synced clock, timer and Pomodoro. Text & paths offers Windows/Mac shared path conversion, Markdown to HTML/plain text, meta tag inspection, short URL expansion, character/byte counting, placeholder text, symbols and Unicode Latin text styles. Calculators covers currency, measurement units and DPI-based pixel/mm conversion.'],
+   ['Browser-first processing for local files','Image (WebP, AVIF, HEIC), PDF, Markdown and text conversions run directly inside your browser using local memory, Web Workers and WebAssembly. Files selected for conversion are never uploaded to or stored on our server. Only features that inherently require remote responses—such as exchange rates, server time checks, URL expansion and page meta inspection—send outbound network requests.'],
+   ['Reference standards and ongoing maintenance','Calculations follow established standards including ISO 8601 week numbering, SI unit definitions and 1 inch = 25.4 mm for DPI conversion, while Korean holiday tables follow published official calendar data. Because reference exchange rates, HTTP server timestamps, print bleed rules and third-party byte limits vary by provider, always double-check critical financial, submission or print outputs against official sources. Bug reports and feature suggestions are welcome via our contact page.']]},
+  ja:{title:'サイトについて',description:'MY POCKET UTILITYのツール構成、ブラウザー内処理の方針、運営基準をご紹介します。',sections:[
+   ['必要なときにすぐ使えるオンラインツール集','MY POCKET UTILITYは、画像変換、日付・時間計算、テキスト・パス整理、単位・ピクセル・為替換算など、日常や実務でよく使う作業をひとつにまとめたウェブユーティリティです。アプリのインストールや会員登録なしで、ブラウザーからすぐ開いて結果をコピー・保存できます。'],
+   ['4分野・18種類の実用ツール','画像分野ではWebP・AVIF・HEIC変換やPDFのJPG書き出しを提供し、日付・時間分野ではISO 8601週番号計算ツール、サーバー時刻、タイマー、ポモドーロを備えています。テキスト・パス分野ではWindows・Mac共有パス変換、マークダウン変換、メタタグチェック、短縮URL展開、文字数・バイト数計算、ダミーテキスト生成、特殊文字・英字スタイルを提供し、計算・換算分野では為替・単位・DPI基準のピクセル・mm変換を利用できます。'],
+   ['ローカルファイルは端末のブラウザー内で処理','画像（WebP・AVIF・HEIC）、PDF、マークダウン、テキスト変換や各種計算は、ブラウザー内のメモリとWeb Worker・WASMで直接処理します。変換のためにローカルファイルを運営サーバーへアップロード・保存することはありません。為替レート、サーバー時刻同期、短縮URL展開、メタタグ照会など外部通信が必要な機能のみ最小限のリクエストを行います。'],
+   ['計算基準と継続的な改善','計算はISO 8601週番号、SI単位、1インチ=25.4mmなどの標準基準に基づき、韓国の祝日データは公表された暦資料を参照しています。為替レート、サーバー時刻、印刷DPI、提出先のバイト基準はサービスや業者ごとに異なる場合があるため、重要な決済・提出・印刷前には必ず公式情報もあわせてご確認ください。不具合報告や機能のご要望はお問い合わせページからお寄せください。']]}
+ },
+ terms:{
+  ko:{title:'이용약관',description:'MY POCKET UTILITY 서비스 이용 조건, 참고 결과의 한계 및 책임 범위를 안내합니다.',sections:[
+   ['1. 목적 및 적용','이 약관은 MY POCKET UTILITY(https://mypocketutility.com/)가 제공하는 모든 웹 도구 및 안내 페이지의 이용 조건을 정합니다. 사이트를 이용함으로써 본 약관과 개인정보처리방침에 동의한 것으로 봅니다. 시행일: 2026년 11월 30일.'],
+   ['2. 서비스 제공과 변경','모든 도구는 별도 회원가입 없이 무료로 제공되며, 운영상·기술상 필요에 따라 기능 추가, 수정 또는 중단이 이루어질 수 있습니다. 이미지·PDF·마크다운·텍스트 도구는 사용자 브라우저 환경(기기 성능, 메모리, 지원 코덱, 알림 권한)에 따라 동작 결과가 달라질 수 있습니다.'],
+   ['3. 사용자의 파일·입력 책임','사용자는 자신이 적법한 권한을 가진 파일, 텍스트 및 공개 URL만 입력해야 합니다. 단축 URL 풀기와 메타태그 검사 기능에는 비밀번호, 인증 토큰, 내부망 주소 등 민감하거나 비공개된 URL을 입력하지 마세요. 자동화 스크립트나 과도한 요청으로 서버 API에 부하를 주는 행위는 제한될 수 있습니다.'],
+   ['4. 참고 정보 및 면책','본 사이트가 제공하는 환율, 서버 시각, 주차·공휴일, 단위·픽셀 환산, 글자수·바이트 계산 및 URL 분석 결과는 편의를 위한 참고 자료입니다. 실제 금융 거래, 티켓팅·수강 신청, 공식 문서 제출, 상업 인쇄 등 중요한 의사결정에 사용할 때에는 반드시 공식 기관이나 거래처의 기준을 직접 확인하시기 바랍니다. 고의 또는 중대한 과실이 없는 한, 본 서비스 이용이나 결과 활용으로 발생한 간접·부수적 손해에 대해 책임을 지지 않습니다.'],
+   ['5. 지식재산권과 문의','사이트의 디자인, 소스 코드, 안내 문구 및 자체 제작 자료에 대한 권리는 운영자에게 있으며, 사용자가 입력하거나 변환한 파일·텍스트의 권리는 사용자 본인에게 귀속됩니다. 약관이나 서비스 운영에 관한 문의는 jihoon.song@hotmail.com으로 연락해 주세요.']]},
+  en:{title:'Terms of Use',description:'Conditions for using MY POCKET UTILITY, reference-result disclaimers, and user responsibilities.',sections:[
+   ['1. Scope and acceptance','These Terms of Use govern your access to all web tools and documentation provided on MY POCKET UTILITY (https://mypocketutility.com/). By using the site, you agree to these terms and our Privacy Policy. Effective date: November 30, 2026.'],
+   ['2. Service availability and changes','All tools are provided free of charge without registration. Features may be added, updated or discontinued for technical or operational reasons. Because image, PDF, Markdown and text tools execute in your browser, behavior and limits depend on your device memory, browser codecs and permission settings.'],
+   ['3. User files, inputs and fair use','You are responsible for ensuring you have the right to process any files, text or URLs you enter. Do not submit private, authenticated or internal-network URLs containing passwords or tokens to the URL expander or meta tag checker. Automated abuse or excessive traffic targeting our server APIs may be rate-limited or blocked.'],
+   ['4. Reference-only outputs and disclaimer','Exchange rates, server time readings, week and holiday lookups, unit and pixel conversions, byte estimates and URL inspections are provided for informational convenience. Always verify critical financial transactions, time-sensitive bookings, official submissions and commercial print specifications against authoritative sources. To the extent permitted by law, the operator is not liable for indirect or incidental losses arising from use of these tools.'],
+   ['5. Intellectual property and contact','The site design, code, guides and original assets belong to the operator. You retain full ownership of the files and text you process with the tools. For questions about these terms, contact jihoon.song@hotmail.com.']]},
+  ja:{title:'利用規約',description:'MY POCKET UTILITYの利用条件、参考結果の取り扱い、免責事項についてご案内します。',sections:[
+   ['1. 適用範囲と同意','本規約はMY POCKET UTILITY（https://mypocketutility.com/）が提供するすべてのウェブツールおよび案内ページの利用条件を定めるものです。サイトを利用することで、本規約およびプライバシーポリシーに同意したものとみなします。施行日：2026年11月30日。'],
+   ['2. サービスの提供と変更','すべてのツールは会員登録不要・無料で提供されますが、運営上・技術上の理由により機能を追加・変更・終了する場合があります。画像・PDF・マークダウン・テキストツールは利用者のブラウザー環境（端末メモリ、対応コーデック、通知権限など）によって動作が異なる場合があります。'],
+   ['3. 入力データと適正利用','利用者は適法な権限を有するファイル・テキスト・公開URLのみを入力するものとします。短縮URL展開やメタタグ検査には、パスワードや認証トークン、社内ネットワークのURLなど機密性の高いURLを入力しないでください。自動スクリプト等による過度なAPIリクエストは制限される場合があります。'],
+   ['4. 参考情報および免責事項','本サイトが提供する為替レート、サーバー時刻、週番号・祝日情報、単位・ピクセル換算、文字数・バイト換算、URL解析結果は利便性のための参考情報です。決済、予約、公式提出、商業印刷などの重要な用途では必ず公式情報や依頼先の基準をご確認ください。法令で認められる範囲において、本サービスの利用により生じた間接的・付随的損害について運営者は責任を負いません。'],
+   ['5. 知的財産権とお問い合わせ','サイトのデザイン、ソースコード、ガイド文章等の権利は運営者に帰属します。利用者が入力・変換したファイルやテキストの権利は利用者本人に帰属します。本規約に関するお問い合わせはjihoon.song@hotmail.comまでご連絡ください。']]}
  },
  privacy:{
   ko:{title:'개인정보처리방침',description:'파일 처리, 이용 통계, 브라우저 저장 정보와 이메일 문의의 처리 방식을 안내합니다.',sections:[

@@ -1,4 +1,5 @@
 import {t} from './i18n.mjs';
+import {toolGuidesExtra} from './tool-guides-extra.mjs';
 export const guides={
  'lorem-ipsum':['Lorem ipsum 생성기','의미에 집중하지 않고 레이아웃을 확인하는 더미 텍스트를 생성하세요.',['문장 언어와 문단 수를 선택합니다.','문단당 문장 수를 조절해 분량을 맞춥니다.','생성된 텍스트를 복사하거나 TXT 파일로 저장합니다.'],'웹사이트·문서·디자인 시안에 들어갈 임시 문장의 분량과 배치를 확인할 때 사용하세요.','생성한 문장은 어디에서 가져오나요?','라틴어 기반 Lorem ipsum과 의미가 이어지지 않는 한글·일본어 문구를 브라우저에서 조합합니다. 입력값을 외부 서버에 보내지 않습니다.'],
  'url-expander':['단축 URL 풀기','최종 주소와 광고·추적 파라미터를 확인하세요.',['URL을 붙여넣고 파라미터를 분석합니다.','단축 주소 조회를 누르면 외부 서버에 요청합니다.','조회에 성공하면 최종 주소의 파라미터를 확인합니다.'],'링크를 열기 전에 주소에 포함된 캠페인·추천 코드를 살펴볼 때 사용하세요.','모든 단축 URL을 조회할 수 있나요?','서버에서 HTTP 주소 이동을 확인합니다. 로그인·보안 확인·자바스크립트 이동이 필요한 링크는 조회가 제한될 수 있으며 조회 요청이 클릭 통계에 잡힐 수 있습니다.'],
@@ -125,8 +126,8 @@ export const guides={
     "페이지를 JPG 이미지로 만드는 도구입니다. OCR이나 PDF 텍스트 편집 기능은 제공하지 않습니다. 큰 문서는 기기 메모리와 처리 시간에 영향을 줍니다."
   ],
 "clock":["현재 시각", "수강 신청, 피켓팅을 위한 정확한 시간 네이버 시간 및 정보 제공.", ["기준 도시와 서버 동기화 출처를 선택합니다.", "서버 주소 입력을 선택하면 HTTPS 주소를 넣고 조회합니다.", "동기화 상태를 확인하고 필요하면 재동기화합니다."], "수강 신청이나 예약 전에 서버 시각과 연결 상태를 확인할 때 사용하세요.", "공인 표준시와 정확히 같은가요?", "외부 서버 시각은 통신 지연과 서버 설정에 따라 오차가 생길 수 있습니다. 탭 종료·절전 중에는 알림이 전달되지 않을 수 있습니다."],
-"timer":["타이머", "시간을 설정하고 종료 알림을 받으세요.", ["시간·분·초를 설정하고 시작을 누릅니다.", "브라우저 알림 켜기를 눌러 알림 권한을 허용합니다.", "진행 중에도 시간을 추가하거나 일시정지할 수 있습니다."], "요리나 작업 시간을 설정하고 다른 도구를 이용하는 동안 종료 알림을 받으세요.", "공인 표준시와 정확히 같은가요?", "외부 서버 시각은 통신 지연과 서버 설정에 따라 오차가 생길 수 있습니다. 탭 종료·절전 중에는 알림이 전달되지 않을 수 있습니다."],
-"pomodoro":["뽀모도로", "집중과 휴식을 나누어 나만의 리듬을 만드세요.", ["집중·짧은 휴식·긴 휴식 시간을 설정합니다.", "집중 시간을 시작하고 미니 창으로 남은 시간을 확인합니다.", "종료 알림 후 다음 단계를 눌러 휴식을 시작합니다."], "공부나 업무에 집중한 뒤 규칙적으로 쉬는 습관을 만들 때 사용하세요.", "공인 표준시와 정확히 같은가요?", "외부 서버 시각은 통신 지연과 서버 설정에 따라 오차가 생길 수 있습니다. 탭 종료·절전 중에는 알림이 전달되지 않을 수 있습니다."],
+"timer":["타이머", "시간을 설정하고 종료 알림을 받으세요.", ["시간·분·초를 설정하고 시작을 누릅니다.", "브라우저 알림 켜기를 눌러 알림 권한을 허용합니다.", "진행 중에도 시간을 추가하거나 일시정지할 수 있습니다."], "요리나 작업 시간을 설정하고 다른 도구를 이용하는 동안 종료 알림을 받으세요.", "탭을 닫거나 기기가 절전되면 알림이 울리나요?", "브라우저 안에서 동작하므로 현재 탭이 열려 있어야 종료 알림이 울립니다. 탭 종료·기기 수면·OS 방해금지 모드 중에는 알림이 제한될 수 있습니다."],
+"pomodoro":["뽀모도로", "집중과 휴식을 나누어 나만의 리듬을 만드세요.", ["집중·짧은 휴식·긴 휴식 시간을 설정합니다.", "집중 시간을 시작하고 미니 창으로 남은 시간을 확인합니다.", "종료 알림 후 다음 단계를 눌러 휴식을 시작합니다."], "공부나 업무에 집중한 뒤 규칙적으로 쉬는 습관을 만들 때 사용하세요.", "집중·휴식 시간은 원하는 길이로 바꿀 수 있나요?", "네. 기본 25분 집중·5분 짧은 휴식·15분 긴 휴식 외에도 작업 성격에 맞게 분 단위로 자유롭게 조절해 사용할 수 있습니다."],
   "markdown": [
     "마크다운 변환",
     "마크다운 파일을 미리 보고 HTML 또는 일반 텍스트로 복사·저장하세요.",
@@ -141,4 +142,14 @@ export const guides={
   ]
 };
 export const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-export function guideHTML(id,lang='ko'){const original=guides[id];const g=original?.map(v=>Array.isArray(v)?v.map(s=>t(s,lang)):t(v,lang));if(!g)return '';return '<section class="tool-guide" aria-label="' + t('사용법과 자주 묻는 질문',lang) + '"><h2>'+escapeHTML(g[0])+' · '+t('사용법',lang)+'</h2><p>'+escapeHTML(g[1])+'</p><ol>'+g[2].map(s=>'<li>'+escapeHTML(s)+'</li>').join('')+'</ol><h3>'+t('이렇게 활용하세요',lang)+'</h3><p>'+escapeHTML(g[3])+'</p><details><summary>'+escapeHTML(g[4])+'</summary><p>'+escapeHTML(g[5])+'</p></details></section>'}
+export function guideHTML(id,lang='ko'){
+ const original=guides[id];
+ const g=original?.map(v=>Array.isArray(v)?v.map(s=>t(s,lang)):t(v,lang));
+ if(!g)return '';
+ const extra=toolGuidesExtra[id]?.[lang]||toolGuidesExtra[id]?.ko;
+ const overview=extra?'<h3>'+escapeHTML(extra.heading)+'</h3>'+extra.paragraphs.map(p=>'<p>'+escapeHTML(p)+'</p>').join(''):'';
+ const table=extra?.rows?.length?'<h3>'+escapeHTML(extra.tableTitle)+'</h3><div class="guide-table-wrap"><table class="guide-table"><thead><tr>'+extra.headers.map(h=>'<th>'+escapeHTML(h)+'</th>').join('')+'</tr></thead><tbody>'+extra.rows.map(r=>'<tr>'+r.map(c=>'<td>'+escapeHTML(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'';
+ const faqs=[[g[4],g[5]],...(extra?.faqs||[])];
+ const faqHTML='<h3>'+escapeHTML(t('자주 묻는 질문',lang))+'</h3>'+faqs.map(([q,a])=>'<details><summary>'+escapeHTML(q)+'</summary><p>'+escapeHTML(a)+'</p></details>').join('');
+ return '<section class="tool-guide" aria-label="'+escapeHTML(t('사용법과 자주 묻는 질문',lang))+'"><h2>'+escapeHTML(g[0])+' · '+escapeHTML(t('사용법',lang))+'</h2><p>'+escapeHTML(g[1])+'</p><ol>'+g[2].map(s=>'<li>'+escapeHTML(s)+'</li>').join('')+'</ol><h3>'+escapeHTML(t('이렇게 활용하세요',lang))+'</h3><p>'+escapeHTML(g[3])+'</p>'+overview+table+faqHTML+'</section>';
+}
