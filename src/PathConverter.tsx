@@ -1,4 +1,5 @@
 import { t as tr, locale, getLanguage } from "./i18n.mjs";
+import { trackToolUse } from './analytics.mjs';
 import { useEffect, useState } from 'react';
 import { ArrowLeftRight, Check, Copy, FolderSync, X } from 'lucide-react';
 import { convertPath } from './path.mjs';
@@ -30,6 +31,7 @@ export default function PathConverter() {
     if (!text) return;
     try {
       await navigator.clipboard.writeText(text);
+      trackToolUse('path-converter', 'copy', { output_format: protocol });
       setStatus('복사했어요.');
     } catch {
       setStatus('자동 복사를 사용할 수 없어요. 결과를 선택해 직접 복사해 주세요.');

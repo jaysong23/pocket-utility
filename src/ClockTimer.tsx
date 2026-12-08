@@ -1,4 +1,5 @@
 import {notificationPermission,notificationsEnabled,saveNotificationPreference,sendBrowserNotification} from './notifications.mjs';
+import {trackToolUse} from './analytics.mjs';
 import {routeHref,siteBase} from './routing.mjs';
 import { t as tr, locale, getLanguage } from "./i18n.mjs";
 import { useEffect, useRef, useState, useId } from 'react';
@@ -220,6 +221,7 @@ export default function ClockTimer({showHeading=true,mode='clock'}:{showHeading?
     if (sound) void prepare();
     if (which === 'pomodoro') {
       pomo.act('start');
+      trackToolUse('pomodoro', 'start');
       return;
     }
     try {
@@ -228,6 +230,7 @@ export default function ClockTimer({showHeading=true,mode='clock'}:{showHeading?
         timer.set(ms);
       }
       timer.act('start');
+      trackToolUse('timer', 'start');
     } catch (e) {
       setError((e as Error).message);
     }
@@ -285,6 +288,7 @@ export default function ClockTimer({showHeading=true,mode='clock'}:{showHeading?
   };
   const openMini = async () => {
     setMiniTab(tab);
+    trackToolUse(tab, 'pip');
     if (pip && !pip.closed) {
       pip.focus();
       return;
@@ -352,7 +356,7 @@ export default function ClockTimer({showHeading=true,mode='clock'}:{showHeading?
  {tr(tab === 'clock' ? <div className="clock-view"><div className="clock-options"><label>{tr('서버 동기화')}<select value={source} onChange={e=>setSource(e.target.value)}><option value="timeapi">TimeAPI.io</option><option value="naver">{tr('네이버 API')}</option><option value="custom">{tr('서버 주소 입력')}</option></select></label><label>{tr("기준 도시")}<select value={zone} onChange={e => setZone(e.target.value)}>{tr(zones.map(([v, n]) => <option key={v} value={v}>{tr(n)}</option>))}</select></label><label><input type="checkbox" checked={hour12} onChange={e => setHour12(e.target.checked)} />{tr("12시간 표시")}</label></div>{source==='custom'&&<form className="url-form" onSubmit={e=>{e.preventDefault();setServerURL(address)}}><input type="url" required value={address} aria-label={tr('서버 주소')} placeholder="https://example.com/" onChange={e=>setAddress(e.target.value)}/><button>{tr('서버 시간 조회')}</button></form>}{source!=='timeapi'&&<p className="clock-caption">{tr(source==='naver'?'네이버 서버의 HTTP Date 기준 · 초 단위 정밀도이며 네트워크 오차가 있을 수 있습니다.':'HTTP Date 헤더 기준 · 초 단위 정밀도. 외부 접근과 Date 헤더 공개를 허용한 서버만 조회할 수 있습니다.')}</p>}{server.error&&<p role="alert">{tr(server.error)}</p>}<p className="clock-caption">{tr(new Intl.DateTimeFormat(locale(), {
             timeZone: zone,
             dateStyle: 'full'
-          }).format(server.now))}</p><div className="clock-digits">{tr(clock)}</div><div className="clock-sync"><span role="status">{tr(syncLabel)}</span><button disabled={server.status === 'syncing'} onClick={() => void server.sync()}><RefreshCw size={14} />{tr("재동기화")}</button></div><p className="clock-caption">{tr(server.status === 'synced' ? `왕복 응답 ${server.rtt}ms · 5분마다 동기화 · 네트워크 지연에 따른 오차 가능` : '서버 연결 상태를 확인해 주세요.')}</p></div> : <div className="timer-view"><p className="clock-caption">{tr(tab === 'pomodoro' ? `${phaseNames[info.phase]} · 집중 ${info.completed}회 완료` : '남은 시간')}</p><div className={'clock-digits ' + (active.state.status === 'done' ? 'timer-done' : '')} role="timer">{tr(display(shownLeft))}</div><progress className="timer-progress" max={shownTotal} value={shownLeft} aria-label={tr("남은 시간")} />
+          }).format(server.now))}</p><div className="clock-digits">{tr(clock)}</div><div className="clock-sync"><span role="status">{tr(syncLabel)}</span><button disabled={server.status === 'syncing'} onClick={() => { trackToolUse('clock', 'sync', { source }); void server.sync(); }}><RefreshCw size={14} />{tr("재동기화")}</button></div><p className="clock-caption">{tr(server.status === 'synced' ? `왕복 응답 ${server.rtt}ms · 5분마다 동기화 · 네트워크 지연에 따른 오차 가능` : '서버 연결 상태를 확인해 주세요.')}</p></div> : <div className="timer-view"><p className="clock-caption">{tr(tab === 'pomodoro' ? `${phaseNames[info.phase]} · 집중 ${info.completed}회 완료` : '남은 시간')}</p><div className={'clock-digits ' + (active.state.status === 'done' ? 'timer-done' : '')} role="timer">{tr(display(shownLeft))}</div><progress className="timer-progress" max={shownTotal} value={shownLeft} aria-label={tr("남은 시간")} />
  {tr(tab === 'timer' ? <><div className="timer-fields">{tr([['시간', h, H, 99], ['분', m, M, 59], ['초', s, S, 59]].map(([label, value, set, max]: any) => <NumberStepper key={label} label={label} value={value} max={max} disabled={timer.state.status !== 'idle'} onChange={set} />))}</div><div className="timer-presets">{tr([1, 3, 5, 10, 15, 25, 30, 60].map(n => <button disabled={timer.state.status === 'running'} key={n} onClick={() => {
               timer.set(n * 60000);
               setAlarm('');

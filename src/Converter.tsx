@@ -1,6 +1,7 @@
 'use client';
 
 import { t as tr, locale, getLanguage } from "./i18n.mjs";
+import { trackToolUse } from './analytics.mjs';
 import { detectImageType, imageMime, isAnimatedAVIF } from './image-type.mjs';
 import {runAVIF} from './avif-client.mjs';
 import { useRef, useState, useEffect } from 'react';
@@ -162,16 +163,18 @@ export default function Converter({
     });
     setItems([]);
   };
-  const download = (i: Item) => {
+  const download = (i: Item, bulk = false) => {
     if (!i.url) return;
     const a = document.createElement('a');
     a.href = i.url;
     a.download = i.name!;
     a.click();
+    if (!bulk) trackToolUse(kind, 'download', { output_format: format, file_count: 1 });
   };
   const convert = async () => {
     setBusy(true);
     setNotice('');
+    let succeeded = 0;
     for (const item of items) {
       if (!mounted.current) break;
       setItems(old => old.map(i => i.id === item.id ? {
@@ -241,6 +244,7 @@ export default function Converter({
           name: item.file.name.replace(/\.(webp|avif|heic|heif|jpe?g|png)$/i, '') + '.' + format,
           status: '변환 완료'
         } : i));
+        succeeded++;
         canvas.width = 0;
         canvas.height = 0;
       } catch (e) {
@@ -257,6 +261,7 @@ export default function Converter({
         if (canvas) { canvas.width = 0; canvas.height = 0; }
       }
     }
+    if (succeeded > 0) trackToolUse(kind, 'convert', { output_format: format, file_count: succeeded });
     if (mounted.current) setBusy(false);
   };
   const invalidateResults = () => setItems(old => old.map(i => {
@@ -290,8 +295,9 @@ export default function Converter({
                 };
               }));
             }}><option value="jpg">JPG</option><option value="png">PNG</option><option value="webp">WebP</option><option value="avif">AVIF</option></select></label></div><p className="format-hint">{tr("여러 포맷이 섞여 있다면 자동 감지를 선택하세요.")}</p><label className="label second">02 <b>{tr(format !== 'png' ? '이미지 품질' : '배경 처리')}</b>{tr(format !== 'png' && <strong>{tr(quality)}%</strong>)}</label>{tr(format !== 'png' ? <><input aria-label={tr("이미지 품질")} disabled={busy} className="slider" type="range" min="10" max="100" value={quality} onChange={e => { setQuality(+e.target.value); invalidateResults(); }} /><div className="range-label"><span>{tr("작은 용량")}</span><span>{tr("높은 품질")}</span></div><p className="setting-note">{tr(format === 'jpg' ? '투명한 영역은 흰색으로 저장됩니다.' : '투명 배경을 유지하며 용량을 줄여요.')}</p></> : <div className="png-note"><Check size={17} />{tr(" 투명 배경을 그대로 유지해요")}<p>{tr("PNG는 품질 손실 없이 저장됩니다.")}</p></div>)}<div className="actions"><button disabled={!items.length || busy || loadingUrl} className="convert" onClick={convert}>{tr(busy ? '이미지를 변환하고 있어요…' : `${items.length ? items.length + '개 이미지 ' : ''}변환하기`)}<ArrowUpRight size={20} /></button><button className="download" disabled={!done.length || busy} onClick={async () => {
+            trackToolUse(kind, 'download', { output_format: format, file_count: done.length });
             for (const i of done) {
-              download(i);
+              download(i, true);
               await new Promise(r => setTimeout(r, 350));
             }
             setNotice('여러 파일 저장이 차단되면 브라우저에서 자동 다운로드를 허용하거나 개별 다운로드 버튼을 사용해 주세요.');

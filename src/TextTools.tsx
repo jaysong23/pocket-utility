@@ -1,12 +1,14 @@
 import { t as tr, locale, getLanguage } from "./i18n.mjs";
+import { trackToolUse } from './analytics.mjs';
 import { useState } from 'react';
 import { Copy, Search, Trash2 } from 'lucide-react';
 import { fontStyles, stylize, symbolGroups } from './text-tools.mjs';
-function useCopy() {
+function useCopy(toolId: string) {
   const [status, setStatus] = useState('');
-  const copy = async (text: string) => {
+  const copy = async (text: string, meta?: Record<string, string>) => {
     try {
       await navigator.clipboard.writeText(text);
+      trackToolUse(toolId, 'copy', meta);
       setStatus(`복사했어요: ${text.slice(0, 40)}`);
     } catch {
       setStatus('복사를 사용할 수 없어요. 텍스트를 선택해 직접 복사해 주세요.');
@@ -24,7 +26,7 @@ export function Symbols() {
   const {
     status,
     copy
-  } = useCopy();
+  } = useCopy('symbols');
   const groups = symbolGroups.filter(g => (category === '전체' || category === g.name) && (!search || `${tr(g.name)} ${tr(g.hint)} ${g.name} ${g.chars.join('')}`.toLowerCase().includes(search.trim().toLowerCase())));
   return <div className="symbols-page">
  <div className="tool-heading"><span className="eyebrow">SPECIAL CHARACTERS</span><h1>{tr("특수문자")}</h1><p>{tr("윈도우에서도 맥에서도. 특수문자를 클릭해 모은 뒤 복사 버튼을 누르세요.")}</p></div>
@@ -40,13 +42,13 @@ export function InstaFonts() {
     {
       status,
       copy
-    } = useCopy();
+    } = useCopy('insta-fonts');
   return <>
  <div className="tool-heading"><span className="eyebrow">INSTA FONTS</span><h1>{tr("인스타 폰트")}</h1><p>{tr("영문과 숫자를 입력하고 마음에 드는 스타일을 복사하세요.")}</p></div>
  <section className="font-input"><label htmlFor="font-text">{tr("변환할 문장")}</label><textarea id="font-text" value={input} maxLength={2000} onChange={e => setInput(e.target.value)} placeholder={tr("Write your message here")} /><div><span>{tr("한글·이모지·지원하지 않는 숫자는 원문 그대로 유지합니다.")}</span><span>{tr(input.length)} / 2,000</span></div></section>
  <p className="copy-feedback" role="status">{tr(status || '입력하면 12가지 스타일로 바로 변환됩니다.')}</p><div className="font-results">{tr(fontStyles.map(style => {
         const output = stylize(input, style.id);
-        return <section className="font-result" key={style.id}><div><h2>{tr(style.name)}</h2><button disabled={!input} onClick={() => void copy(output)}><Copy size={15} />{tr("복사")}</button></div><p>{tr(output || '문장을 입력해 주세요.')}</p></section>;
+        return <section className="font-result" key={style.id}><div><h2>{tr(style.name)}</h2><button disabled={!input} onClick={() => void copy(output, { style: style.id })}><Copy size={15} />{tr("복사")}</button></div><p>{tr(output || '문장을 입력해 주세요.')}</p></section>;
       }))}</div>
  <p className="text-tool-note">{tr("글꼴 파일이 아닌 유니코드 문자로 변환합니다. 인스타그램 등 붙여넣는 앱과 기기에 따라 모양이 다르거나 일부 글자가 표시되지 않을 수 있으며, 검색·스크린리더에서 일반 영문과 다르게 처리될 수 있어요.")}</p>
  </>;

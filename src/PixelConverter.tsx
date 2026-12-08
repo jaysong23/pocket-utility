@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowLeftRight, Copy } from 'lucide-react';
 import { t as tr, locale } from './i18n.mjs';
+import { trackToolUse } from './analytics.mjs';
 import { parseAmount } from './measure.mjs';
 import { PIXEL_UNITS, DPI_PRESETS, parseDpi, convertPixelUnit, compareByDpi, formatPixelResult, formatInteger } from './pixel.mjs';
 
@@ -102,7 +103,10 @@ export default function PixelConverter() {
                 key={p.dpi}
                 aria-pressed={parsedDpi === p.dpi}
                 className={parsedDpi === p.dpi ? 'active' : ''}
-                onClick={() => setDpiInput(String(p.dpi))}
+                onClick={() => {
+                  setDpiInput(String(p.dpi));
+                  trackToolUse('pixel-converter', 'select_dpi', { dpi: p.dpi, from_unit: from, to_unit: to });
+                }}
               >
                 <b>{p.dpi} DPI</b>
                 <small>{tr(p.label)}</small>
@@ -131,6 +135,7 @@ export default function PixelConverter() {
                   try {
                     const copyText = to === 'px' && value !== null ? `${Math.round(value)}px` : `${formattedMain} ${to}`;
                     await navigator.clipboard.writeText(copyText);
+                    trackToolUse('pixel-converter', 'copy', { from_unit: from, to_unit: to, ...(parsedDpi !== null ? { dpi: parsedDpi } : {}) });
                     setStatus('복사했어요.');
                   } catch {
                     setStatus('결과를 직접 선택해 복사해 주세요.');
@@ -155,7 +160,10 @@ export default function PixelConverter() {
                   key={row.dpi}
                   className={`dpi-row${parsedDpi === row.dpi ? ' active' : ''}`}
                   aria-pressed={parsedDpi === row.dpi}
-                  onClick={() => setDpiInput(String(row.dpi))}
+                  onClick={() => {
+                    setDpiInput(String(row.dpi));
+                    trackToolUse('pixel-converter', 'select_dpi', { dpi: row.dpi, from_unit: from, to_unit: to });
+                  }}
                 >
                   <span className="dpi-meta">
                     <b>{row.dpi} DPI</b>

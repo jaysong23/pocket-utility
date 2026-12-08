@@ -1,4 +1,5 @@
 import { t as tr, locale, getLanguage } from "./i18n.mjs";
+import { trackToolUse } from './analytics.mjs';
 import { useEffect, useRef, useState } from 'react';
 import { FileText, Download, Upload, X } from 'lucide-react';
 const PDF_BASE = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@5.4.624/';
@@ -119,7 +120,10 @@ export default function PdfConverter() {
           page.cleanup();
         }
       }
-      if (alive.current && id === token.current) setProgress(`${pdf.numPages}페이지 변환 완료`);
+      if (alive.current && id === token.current) {
+        setProgress(`${pdf.numPages}페이지 변환 완료`);
+        trackToolUse('pdf-to-jpg', 'convert', { file_count: pdf.numPages });
+      }
     } catch (e) {
       if (alive.current && id === token.current) {
         const err = e as Error;
@@ -132,11 +136,12 @@ export default function PdfConverter() {
       if (alive.current && id === token.current) setBusy(false);
     }
   };
-  const save = (p: PageImage) => {
+  const save = (p: PageImage, bulk = false) => {
     const a = document.createElement('a');
     a.href = p.url;
     a.download = p.name;
     a.click();
+    if (!bulk) trackToolUse('pdf-to-jpg', 'download', { output_format: 'jpg', file_count: 1 });
   };
   return <><div className="tool-heading"><span className="eyebrow">PDF TO JPG</span><h1>PDF → JPG</h1><p>{tr("문서의 모든 페이지를 이미지로 저장하세요. PDF는 서버로 전송하지 않습니다.")}</p></div>
  <section className="pdf-workspace"><div className="pdf-drop" onDragOver={e => e.preventDefault()} onDrop={e => {
@@ -153,9 +158,10 @@ export default function PdfConverter() {
           setBusy(false);
           setProgress('변환을 중단했습니다. 완료된 이미지는 저장할 수 있어요.');
         }}><X size={15} />{tr("중단")}</button>)}<button className="select" disabled={!pages.length || busy} onClick={async () => {
+          trackToolUse('pdf-to-jpg', 'download', { output_format: 'jpg', file_count: pages.length });
           for (const p of pages) {
             if (!alive.current) break;
-            save(p);
+            save(p, true);
             await new Promise(r => setTimeout(r, 600));
           }
           if (alive.current) setMessage('여러 파일 저장이 차단되면 자동 다운로드를 허용하거나 페이지별 저장 버튼을 사용해 주세요.');

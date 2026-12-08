@@ -1,4 +1,5 @@
 import { t as tr, languages, getLanguage } from "./i18n.mjs";
+import { trackToolUse } from './analytics.mjs';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Copy, Download, Upload, FileCode2 } from 'lucide-react';
 import { createMarkdownConverter, htmlDocument, plainTextFromHTML, defaultDocumentTitle, extractDocumentTitle, sanitizeFilename, MAX_MARKDOWN } from './markdown.mjs';
@@ -102,6 +103,7 @@ export default function MarkdownConverter() {
     a.download = effectiveFilename + (mode==='plain'?'.txt':'.html');
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 10000);
+    trackToolUse('markdown', 'download', { output_format: mode });
     setStatus(mode === 'plain' ? 'TXT 파일을 저장했어요.' : 'HTML 파일을 저장했어요.');
   };
   return <><div className="tool-heading"><span className="eyebrow">MARKDOWN CONVERTER</span><h1>{tr("마크다운 변환")}</h1><p>{tr("마크다운을 HTML 또는 일반 텍스트로 변환하세요.")}</p></div>
@@ -123,6 +125,7 @@ export default function MarkdownConverter() {
  <div className="md-save"><button disabled={pending || !!error || !input.trim()} onClick={async () => {
         try {
           await navigator.clipboard.writeText(output);
+          trackToolUse('markdown', 'copy', { output_format: mode });
           setStatus('복사했어요.');
         } catch {
           setTab('code');

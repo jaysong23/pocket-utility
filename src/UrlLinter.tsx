@@ -1,13 +1,14 @@
 import {useEffect,useRef,useState} from 'react';
 import {t as tr} from './i18n.mjs';
+import {trackToolUse} from './analytics.mjs';
 import {httpURL,inspectHTML,fetchPage,MAX_HTML_BYTES} from './og-linter.mjs';
 export default function UrlLinter(){
  const [url,setUrl]=useState(''),[html,setHtml]=useState(''),[result,setResult]=useState<any>(null),[error,setError]=useState(''),[busy,setBusy]=useState(false),[imageOpen,setImageOpen]=useState(false),[imageInfo,setImageInfo]=useState('');
  const controller=useRef<AbortController|null>(null);const input=useRef<HTMLInputElement>(null);
  useEffect(()=>()=>controller.current?.abort(),[]);
  const reset=()=>{setResult(null);setError('');setImageOpen(false);setImageInfo('')};
- const inspect=(text:string,source:string)=>{setImageOpen(false);setImageInfo('');setResult(inspectHTML(text,source,document));setError('')};
- const load=async()=>{reset();const address=httpURL(url);if(!address){setError('http 또는 https 페이지 주소를 입력해 주세요.');return}setBusy(true);const c=new AbortController();controller.current=c;const timer=setTimeout(()=>c.abort(),15000);try{const page=await fetchPage(address,c.signal);setHtml(page.html);inspect(page.html,page.url)}catch(e){setError(e instanceof TypeError?'외부 접근이 차단되었거나 네트워크 오류가 발생했습니다. 페이지 소스 HTML을 붙여넣어 검사해 주세요.':(e as Error).name==='AbortError'?'조회 시간이 초과되었습니다. HTML로 검사해 주세요.':(e as Error).message)}finally{clearTimeout(timer);setBusy(false)}};
+ const inspect=(text:string,source:string,mode='html')=>{setImageOpen(false);setImageInfo('');setResult(inspectHTML(text,source,document));setError('');trackToolUse('url-linter','inspect',{input_mode:mode})};
+ const load=async()=>{reset();const address=httpURL(url);if(!address){setError('http 또는 https 페이지 주소를 입력해 주세요.');return}setBusy(true);const c=new AbortController();controller.current=c;const timer=setTimeout(()=>c.abort(),15000);try{const page=await fetchPage(address,c.signal);setHtml(page.html);inspect(page.html,page.url,'url')}catch(e){setError(e instanceof TypeError?'외부 접근이 차단되었거나 네트워크 오류가 발생했습니다. 페이지 소스 HTML을 붙여넣어 검사해 주세요.':(e as Error).name==='AbortError'?'조회 시간이 초과되었습니다. HTML로 검사해 주세요.':(e as Error).message)}finally{clearTimeout(timer);setBusy(false)}};
  return <><div className="tool-heading"><span className="eyebrow">META TAG CHECKER</span><h1>{tr('메타태그 검사')}</h1><p>{tr('공유 전에 제목·설명·이미지와 메타 태그를 확인하세요.')}</p></div>
  <section className="og-input"><form className="url-form" onSubmit={e=>{e.preventDefault();void load()}}><input type="url" aria-label={tr('검사할 페이지 URL')} placeholder="https://example.com/page" value={url} disabled={busy} onChange={e=>{setUrl(e.target.value);reset()}}/><button disabled={busy||!url.trim()}>{tr(busy?'조회 중…':'URL 검사')}</button></form><p className="og-hint">{tr('서버에서 공개 페이지를 조회합니다. 로그인·봇 차단 페이지는 HTML을 붙여넣어 검사하세요.')}</p>
  <label htmlFor="og-html">{tr('HTML 붙여넣기')}</label><textarea id="og-html" value={html} disabled={busy} spellCheck={false} placeholder={'<meta property="og:title" content="...">'} onChange={e=>{setHtml(e.target.value);reset()}}/>
